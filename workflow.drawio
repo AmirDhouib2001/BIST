@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="bist-workflow" name="B.I.S.T Workflow">
+    <mxGraphModel dx="1419" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#1b4965;" value="① PARCOURS RECHERCHE" vertex="1">
+          <mxGeometry height="24" width="400" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="👤 L&#39;utilisateur&#xa;saisit un sujet" vertex="1">
+          <mxGeometry height="60" width="150" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="🔍 Collecte des articles&#xa;(arXiv) + tri par pertinence" vertex="1">
+          <mxGeometry height="60" width="180" x="240" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="🧠 RAG hybride&#xa;retrouve les passages&#xa;les plus pertinents" vertex="1">
+          <mxGeometry height="60" width="180" x="470" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="📝 Résumé de chaque&#xa;article (IA)" vertex="1">
+          <mxGeometry height="60" width="160" x="700" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="🧩 Synthèse globale&#xa;(IA)" vertex="1">
+          <mxGeometry height="60" width="160" x="910" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="🖥️ Écran de résultats&#xa;synthèse + liste d&#39;articles" vertex="1">
+          <mxGeometry height="60" width="190" x="1120" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arxiv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="🌐 arXiv&#xa;(articles scientifiques)" vertex="1">
+          <mxGeometry height="50" width="160" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ia" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="🤖 Modèle d&#39;IA&#xa;(résumés &amp; synthèse)" vertex="1">
+          <mxGeometry height="50" width="160" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=top;" value="Actions de l&#39;utilisateur" vertex="1">
+          <mxGeometry height="160" width="230" x="1100" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="👍 Favori → l&#39;article remonte en tête&#xa;(liste permanente, gardée)" vertex="1">
+          <mxGeometry height="34" width="200" x="1115" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="👎 Remplacer l&#39;article&#xa;(nouvel article plus pertinent)" vertex="1">
+          <mxGeometry height="34" width="200" x="1115" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=11;" value="⬇️ Télécharger le rapport PDF&#xa;(synthèse + résumés + liens)" vertex="1">
+          <mxGeometry height="34" width="200" x="1115" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="mem" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="💾 Mémoire du navigateur (sans login)&#xa;favoris · à lire plus tard · dernière session" vertex="1">
+          <mxGeometry height="70" width="190" x="1130" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="1" style="text;html=1;align=left;fontSize=15;fontStyle=1;fontColor=#1b4965;" value="② PARCOURS TENDANCES (DASHBOARD)" vertex="1">
+          <mxGeometry height="24" width="520" x="40" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="cron" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="🕒 Tâche automatique planifiée&lt;br&gt;(cron job, 6h matin)" vertex="1">
+          <mxGeometry height="60" width="190" x="40" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" value="🌐 Semantic Scholar&#xa;tendances scientifiques" vertex="1">
+          <mxGeometry height="60" width="180" x="290" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" value="📊 Agrégation par domaine&#xa;(articles/an, citations, top)" vertex="1">
+          <mxGeometry height="60" width="190" x="530" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="dbt" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" value="🗄️ Base de données&#xa;(tendances stockées)" vertex="1">
+          <mxGeometry height="80" width="180" x="780" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="📈 Dashboard&#xa;graphiques par domaine" vertex="1">
+          <mxGeometry height="60" width="180" x="1030" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" value="👤 L&#39;utilisateur&#xa;consulte les tendances" vertex="1">
+          <mxGeometry height="60" width="170" x="1035" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u1" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="p4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="p5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" target="arxiv" value="utilise">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" target="ia" value="utilise">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" target="ia" value="utilise">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" target="p1" value="👎 relance la collecte">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;" target="mem" value="sauvegarde">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="cron" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="d1" value="déclenche">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="dbt" value="enregistre">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="dbt" value="lit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="u2" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

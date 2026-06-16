@@ -1,0 +1,64 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # Port HÔTE 8001 (8000 est utilisé par un autre projet local "orchestration ml").
+    ports:
+      - "8001:8000"
+    environment:
+      - ENVIRONMENT=development
+      - DB_HOST=db
+      - DB_PORT=5433
+      - DB_NAME=veille_scientifique
+      - DB_USER=veille_user
+      - DB_PASSWORD=veille_password
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SEMANTIC_SCHOLAR_API_KEY=${SEMANTIC_SCHOLAR_API_KEY}
+      - SEED_DASHBOARD_ON_STARTUP=${SEED_DASHBOARD_ON_STARTUP:-true}
+      # --- Flags RAG hybride ---
+      - RAG_USE_DENSE=${RAG_USE_DENSE:-true}
+      - RAG_USE_RERANK=${RAG_USE_RERANK:-true}
+      - RAG_QUERY_EXPANSION=${RAG_QUERY_EXPANSION:-true}
+      - RAG_INDEX_FULLTEXT=${RAG_INDEX_FULLTEXT:-false}
+      - CREWAI_TELEMETRY_OPT_OUT=true
+    env_file:
+      - .env
+    volumes:
+      - ./backend/.rag_cache:/app/.rag_cache
+      - ./backend/.arxiv_cache:/app/.arxiv_cache
+      - ./backend/.kb_store:/app/.kb_store              # base vectorielle persistante
+      - ./backend/.fulltext_cache:/app/.fulltext_cache  # textes PDF extraits
+      - ./backend/reports:/app/reports
+      - hf_cache:/root/.cache                            # modèles sentence-transformers (1 seul téléchargement)
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15-alpine
+    command: -p 5433
+    environment:
+      - POSTGRES_USER=veille_user
+      - POSTGRES_PASSWORD=veille_password
+      - POSTGRES_DB=veille_scientifique
+    ports:
+      - "5433:5433"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+  hf_cache:   # cache des modèles sentence-transformers (téléchargés une seule fois)

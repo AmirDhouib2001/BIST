@@ -1,0 +1,30 @@
+# ===== Secrets (NE JAMAIS pousser) =====
+.env
+.env.local
+*.env.local
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# ===== Caches & données générées (ignorés où qu'ils soient dans l'arbre) =====
+.rag_cache/
+.arxiv_cache/
+.kb_store/
+.fulltext_cache/
+reports/
+
+# ===== Modèles téléchargés (sentence-transformers / HuggingFace) =====
+.cache/
+hf_cache/
+
+# ===== OS / éditeurs =====
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

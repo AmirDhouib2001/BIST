@@ -1,0 +1,10 @@
+FROM nginx:1.27-alpine
+
+# Conf nginx (sert les fichiers statiques + bons types MIME)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Fichiers du front (SPA statique React + Babel via CDN)
+COPY index.html styles.css config.js engine.js semantic.js /usr/share/nginx/html/
+COPY *.jsx /usr/share/nginx/html/
+
+EXPOSE 80
